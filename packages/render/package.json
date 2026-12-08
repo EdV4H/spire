@@ -9,12 +9,14 @@
 		".": {
 			"source": "./src/index.ts",
 			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"import": "./dist/index.js",
+			"default": "./dist/index.js"
 		},
 		"./headless": {
 			"source": "./src/headless.ts",
 			"types": "./dist/headless.d.ts",
-			"import": "./dist/headless.js"
+			"import": "./dist/headless.js",
+			"default": "./dist/headless.js"
 		}
 	},
 	"scripts": {
