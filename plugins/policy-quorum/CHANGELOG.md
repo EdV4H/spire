@@ -1,5 +1,13 @@
 # @edv4h/spire-plugin-policy-quorum
 
+## 0.1.2
+
+### Patch Changes
+
+- 20ecc46: `exports` に `default` 条件を足した。CommonJS として動くアプリ（`"type": "module"` の無いパッケージを tsx で動かす場合など）から `require` しても、`ERR_PACKAGE_PATH_NOT_EXPORTED` にならず ESM のまま読み込める（Node.js の require(esm)）。
+- Updated dependencies [20ecc46]
+  - @edv4h/spire-core@0.2.1
+
 ## 0.1.1
 
 ### Patch Changes
