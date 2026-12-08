@@ -1,5 +1,11 @@
 # @edv4h/spire-core
 
+## 0.2.1
+
+### Patch Changes
+
+- 20ecc46: `exports` に `default` 条件を足した。CommonJS として動くアプリ（`"type": "module"` の無いパッケージを tsx で動かす場合など）から `require` しても、`ERR_PACKAGE_PATH_NOT_EXPORTED` にならず ESM のまま読み込める（Node.js の require(esm)）。
+
 ## 0.2.0
 
 ### Minor Changes
