@@ -1,5 +1,13 @@
 # @edv4h/spire-render
 
+## 0.3.2
+
+### Patch Changes
+
+- Updated dependencies [9e29d23]
+  - @edv4h/spire-core@0.3.0
+  - @edv4h/spire-layout@0.2.3
+
 ## 0.3.1
 
 ### Patch Changes
