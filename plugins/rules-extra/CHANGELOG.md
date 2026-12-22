@@ -1,5 +1,13 @@
 # @edv4h/spire-plugin-rules-extra
 
+## 0.1.4
+
+### Patch Changes
+
+- Updated dependencies [9e29d23]
+  - @edv4h/spire-core@0.3.0
+  - @edv4h/spire-gen@0.2.3
+
 ## 0.1.3
 
 ### Patch Changes

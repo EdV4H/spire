@@ -1,5 +1,12 @@
 # @edv4h/spire-gen
 
+## 0.2.3
+
+### Patch Changes
+
+- Updated dependencies [9e29d23]
+  - @edv4h/spire-core@0.3.0
+
 ## 0.2.2
 
 ### Patch Changes
