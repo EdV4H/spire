@@ -19,6 +19,8 @@ complete(map, state, nodeId, options?): Result<StateDocument, RuleViolation>   /
 uncomplete(state, nodeId): StateDocument
 mergeStates(a, b): StateDocument        // 可換・結合的・冪等
 inputsOf(map, state, nodeId): NodeInput[] // 通ってきた直前のノードの output
+routeOf(map, state, nodeId): NodeId[]          // 通ってきた道のりのノード（麓に近い順）
+routeInputsOf(map, state, nodeId): NodeInput[] // 通ってきた道のりの output
 
 // グラフ（すべて新ドキュメントを返し、不変条件を再検査する）
 addNode / removeNode / addEdge / removeEdge / moveNode / updateNodeData / setNodeType
