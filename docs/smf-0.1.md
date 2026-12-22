@@ -47,7 +47,7 @@ SMF は Spire の公開契約である。パッケージ間の通信も、アプ
 }
 ```
 
-完了の記録の `data` と `output` は、どちらも SDK が解釈しない自由領域。`data` はその完了自体の記述、`output` はそのノードを終えて**後ろのノードへ渡すもの**(任意)。`complete(map, state, nodeId, { output })` で残し、`inputsOf` で後ろのノードから読む。
+完了の記録の `data` と `output` は、どちらも SDK が解釈しない自由領域。`data` はその完了自体の記述、`output` はそのノードを終えて**後ろのノードへ渡すもの**(任意)。`complete(map, state, nodeId, { output })` で残し、`inputsOf`(直前のノード)・`routeInputsOf`(通ってきた道のりすべて)で後ろのノードから読む。
 
 **保存されるのはこれだけ。** 以下はすべて `@edv4h/spire-core` が map + state から計算する導出値であり、決して保存しない:
 
@@ -58,6 +58,8 @@ SMF は Spire の公開契約である。パッケージ間の通信も、アプ
 | `locked` | 未完了かつ reachable でない |
 | `Progress` | 完了数 / 全数、比率、reachable 数、最長完了パス、終端到達済みか |
 | `inputsOf(nodeId)` | 直前のノード(入る辺の先)のうち完了していて `output` を持つものの `{ from, output }`。エッジの宣言順。`single-route` では実際に通った腕だけになる |
+| `routeOf(nodeId)` | そのノードまでに実際に通ってきたノード。完了済みの祖先を、完了済みのノードだけ通ってたどる(`output` の有無を問わない)。row の昇順、同じ row は col の昇順。そのノード自身は含まない。`single-route` では選ばなかった腕は入らない |
+| `routeInputsOf(nodeId)` | `routeOf` のうち `output` を持つものの `{ from, output }`。並びは `routeOf` と同じ。直前のノードが `output` を持たなくても、その手前の結果に届く |
 
 ---
 

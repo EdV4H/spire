@@ -1,8 +1,11 @@
 import {
 	getCompletableNodes,
 	getProgress,
+	inputsOf,
 	type MapDocument,
 	type NodeId,
+	routeInputsOf,
+	routeOf,
 	type Spire,
 	type StateDocument,
 	validateMap,
@@ -99,6 +102,28 @@ export function Inspector({ spire, map, state, selectedNodeId, policy }: Props):
 				<div className="block">
 					<h3>選択中のノード</h3>
 					<pre className="mono json">{JSON.stringify(selected, null, 2)}</pre>
+					{map !== undefined && (
+						<>
+							<p className="hint">
+								ここまでに通ってきたノード(routeOf)と、後ろへ渡された output(inputsOf
+								は直前だけ、routeInputsOf は道のりすべて)。
+							</p>
+							<dl>
+								<dt>routeOf</dt>
+								<dd className="mono">{routeOf(map, state, selected.id).join(" → ") || "—"}</dd>
+							</dl>
+							<pre className="mono json">
+								{JSON.stringify(
+									{
+										inputsOf: inputsOf(map, state, selected.id),
+										routeInputsOf: routeInputsOf(map, state, selected.id),
+									},
+									null,
+									2,
+								)}
+							</pre>
+						</>
+					)}
 				</div>
 			)}
 
